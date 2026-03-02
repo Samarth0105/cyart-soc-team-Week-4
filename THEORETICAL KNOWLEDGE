@@ -1,0 +1,182 @@
+Threat Hunting Methodologies
+Core Concepts
+Proactive Threat Hunting
+
+Threat hunting is a proactive security activity focused on identifying threats that bypass automated detection. Unlike reactive incident response, threat hunting is hypothesis-driven.
+
+Example Hypothesis:
+“An attacker may be abusing valid credentials to escalate privileges (T1078 – Valid Accounts).”
+
+Hunters search logs for:
+
+Abnormal privilege escalation
+
+Login activity outside business hours
+
+Credential reuse across systems
+
+Hunting Frameworks
+
+SqRR Framework
+
+Search: Identify suspicious patterns
+
+Query: Execute focused queries
+
+Retrieve: Collect supporting evidence
+
+Respond: Escalate or contain
+
+TaHiTI Framework
+Targeted hunting that integrates threat intelligence to guide hypothesis creation and validation.
+
+Data Sources for Hunting
+
+Endpoint logs (EDR)
+
+Authentication logs
+
+Network traffic
+
+Threat intelligence feeds
+
+Key Objective
+
+Detect stealthy threats early using structured methodologies and diverse telemetry.
+
+References
+
+SANS Institute – Threat Hunting papers
+
+MITRE ATT&CK – APT29 case studies
+
+Elastic – Threat hunting guide
+
+Advanced SOAR Automation
+Core Concepts
+SOAR Components
+
+Orchestration: Tool integration
+
+Automation: Auto-execution of tasks
+
+Response: Automated containment actions
+
+Playbook Development
+
+Playbooks automate repetitive SOC actions.
+
+Example:
+Phishing alert → IP reputation check → IP block → Ticket creation
+
+SIEM & EDR Integration
+
+SOAR integrates with SIEM/EDR platforms like Wazuh and Elastic to reduce MTTR and analyst workload.
+
+Key Objective
+
+Increase SOC efficiency by automating high-volume repetitive tasks.
+
+References
+
+Splunk SOAR Documentation
+
+TheHive Project
+
+CISA – SOAR automation guide
+
+Post-Incident Analysis & Continuous Improvement
+Core Concepts
+Root Cause Analysis (RCA)
+
+Techniques:
+5 Whys
+Fishbone Diagram
+Example:
+Phishing breach → Weak email filtering → Poor rule tuning
+
+Lessons Learned
+
+Post-incident reviews improve:
+
+Detection rules
+
+SOC workflows
+
+Security training
+
+Metrics & KPIs
+
+MTTD: Mean Time to Detect
+
+MTTR: Mean Time to Respond
+
+Key Objective
+
+Use incidents to continuously strengthen SOC maturity.
+
+References
+
+NIST SP 800-61
+
+CISA Cybersecurity Metrics
+
+Adversary Emulation Techniques
+Core Concepts
+
+Adversary emulation simulates real attacker behavior to validate detection and response.
+
+Common TTPs
+
+T1566 – Phishing
+
+T1210 – Exploitation of Remote Services
+
+Emulation Frameworks
+
+MITRE Caldera – Automated adversary simulation
+
+Red-Blue Collaboration
+
+Red Team emulates attacker
+
+Blue Team improves detection & response
+
+Key Objective
+
+Validate SOC readiness using realistic attacker simulations.
+
+References
+
+MITRE Caldera
+
+Red Canary – Emulation guide
+
+Security Metrics & Executive Reporting
+Core Concepts
+Advanced Metrics
+
+Dwell Time
+
+False Positive Rate
+
+Incident Resolution Rate
+
+Executive Reporting
+
+Metrics must be:
+
+Simple
+
+Visual
+
+Business-focused
+Key Objective
+
+Communicate SOC performance clearly to leadership.
+
+References
+
+SANS Institute – Measuring SOC Success
+
+CISA Metrics Framework
