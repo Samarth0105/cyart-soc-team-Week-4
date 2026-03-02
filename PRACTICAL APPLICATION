@@ -1,0 +1,70 @@
+Threat Hunting Practice
+Hypothesis Table
+Timestamp	User	Event ID	Notes
+2025-08-18 15:00	testuser	4672	Unexpected admin role
+Threat Intelligence Hunt
+
+AlienVault OTX IOCs mapped to Velociraptor process analysis.
+
+Hunting Report 
+
+A hypothesis-driven hunt was conducted to identify misuse of valid accounts (MITRE T1078). Privileged role assignment logs (Event ID 4672) revealed an unexpected admin privilege granted to a standard user account. Threat intelligence from AlienVault OTX confirmed suspicious login sources. Velociraptor process analysis showed abnormal execution behavior. The findings indicate potential credential compromise and privilege escalation, warranting escalation and credential reset actions.
+
+SOAR Playbook Development
+Playbook Workflow
+Step	Status	Notes
+IP Reputation Check	Success	Malicious
+Block IP	Success	CrowdSec
+Create Ticket	Success	TheHive
+Playbook Summary 
+
+The SOAR playbook automates phishing response by validating IP reputation, blocking malicious IPs via CrowdSec, and creating investigation tickets in TheHive. Automation reduced analyst workload and improved response time while ensuring consistent containment actions.
+
+Post-Incident Analysis
+5 Whys RCA
+Question	Answer
+Why was email opened?	User clicked link
+Why clicked?	Weak filtering
+Metrics Summary
+
+The mock incident showed an MTTD of 2 hours and MTTR of 4 hours. Detection delays were caused by insufficient email filtering rules. Improving automation and detection tuning can significantly reduce response times and dwell time.
+
+Alert Triage with Automation
+Triage Table
+Alert ID	Description	Source IP	Priority	Status
+005	File Download	192.168.1.102	High	Open
+IOC Validation Summary
+
+VirusTotal and TheHive automated enrichment confirmed the downloaded file hash was malicious with multiple detections. Automation validated the alert as a true positive and enabled rapid escalation and containment without manual analyst intervention.
+
+Evidence Analysis
+Chain of Custody
+Item	Description	Collected By	Date	Hash
+Network Log	Server-Z Log	SOC Analyst	2025-08-18	SHA256
+Adversary Emulation Practice
+Detection Table
+Time	TTP	Status	Notes
+17:00	T1566	Detected	Email blocked
+Emulation Report 
+
+MITRE Caldera was used to simulate a spearphishing attack (T1566). Wazuh successfully detected the phishing attempt and blocked email delivery. Detection logs confirmed timely alert generation. Minor gaps were observed in enrichment speed, indicating improvement opportunities for SOAR-based automation and faster escalation workflows.
+
+Security Metrics & Executive Reporting
+Metrics Analysis 
+
+Dwell time analysis revealed delayed detection in phishing scenarios. Reducing alert noise and enhancing automation can significantly lower dwell time, improve MTTR, and increase overall SOC efficiency.
+
+Executive Summary (150 words)
+
+The SOC demonstrated effective detection and response capabilities during simulated incidents. Key metrics showed an average MTTD of 2 hours and MTTR of 4 hours. While detection mechanisms performed well, dwell time analysis identified opportunities for faster alert enrichment and response automation. Recommendations include improving SOAR workflows, refining detection rules, and increasing threat hunting frequency. These improvements will enhance SOC maturity, reduce operational risk, and strengthen organizational security posture.
+CAPSTONE PROJECT – COMPREHENSIVE SOC RESPONSE
+Detection Table
+Time	Source IP	Alert	MITRE
+16:00	192.168.1.102	Samba exploit	T1210
+Executive Report 
+
+A complex attack simulation was conducted involving exploitation of a Samba vulnerability using Metasploit, followed by adversary emulation via MITRE Caldera. Wazuh successfully detected malicious activity and generated high-confidence alerts. The SOC triaged the incident using TheHive, isolated the compromised VM, and blocked the attacker’s IP through CrowdSec. SOAR automation ensured rapid containment and evidence preservation. Post-incident analysis using the 5 Whys method identified root causes related to vulnerable services and detection latency. Metrics analysis revealed acceptable MTTR but highlighted opportunities to reduce dwell time. Recommendations include improved patch management, enhanced SOAR automation, and regular adversary emulation exercises to validate defenses.
+
+Executive Briefing (150 words)
+
+A simulated cyberattack was detected, analyzed, and contained without business impact. Security monitoring systems identified exploitation attempts early, enabling swift isolation and blocking of the attacker. Automated workflows reduced response time and ensured consistent handling. Post-incident analysis highlighted areas for improvement, including faster enrichment and proactive threat hunting. Overall, the exercise validated SOC readiness and demonstrated strong detection and response capabilities. Continued investment in automation, metrics-driven improvements, and adversary emulation will further strengthen security resilience.
